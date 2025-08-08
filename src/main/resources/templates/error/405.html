@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>405 error</title>
+<link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+<style type="text/css">
+	.flex-grow-1{
+		background-color: #66B3FF;
+	}
+	.text-box{
+		text-align: center;
+		color: white
+	}
+</style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+<div th:replace="~{layout/navbar}"></div>
+<main class="flex-grow-1 d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+  <div class="text-box text-center">
+    <h1 class="display-1">405</h1>
+    <p class="lead">不能操作的方法</p>
+  </div>
+</main>
+<div th:replace="~{layout/footer}"></div>
+</body>
+</html>

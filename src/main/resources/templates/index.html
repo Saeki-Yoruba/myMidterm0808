@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>東京文化財系統</title>
+    <!-- Bootstrap -->
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+    <!-- 自訂樣式 -->
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <!-- 可選套件 -->
+    <link rel="stylesheet" th:replace="~{layout/style :: style}" />
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+	<main class="flex-grow-1">
+	<div th:replace="~{layout/navbar}"></div>
+
+    <div class="hero-section fade-in">
+    	<!-- 圖片淡入淡出效果跟透明度 -->
+		<div class="hero-bg bg1"></div>
+	    <div class="hero-bg bg2"></div>
+	    <div class="hero-overlay"></div>
+	    
+	    <div class="hero-content slide-up text-center">
+	        <h1 class="display-4 fw-bold mb-3 notojp">歡迎來到東京旅遊網站</h1>
+	        <p class="lead mb-4">探索東京都的文化財</p>
+	        <div class="d-grid gap-3 col-md-6 mx-auto">
+	            <a th:href="@{/spots}" class="btn btn-outline-light btn-lg">瀏覽文化財景點</a>
+	            <a th:if="! ${session.loginUserId}" th:href="@{/users/register}" class="btn btn-outline-light btn-lg">註冊帳號</a>
+	            <a th:if="${session.loginUserId}" th:href="@{/spots/new}" class="btn btn-outline-light btn-lg">新增景點</a>
+	        </div>
+	    </div>
+	</div>
+
+    <div th:replace="~{layout/footer}"></div>
+</main>
+<!-- SweetAlert 登出提示 -->
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    let logoutMsg = /*[[${logoutOK}]]*/ null;
+    if (logoutMsg !== null) {
+        Swal.fire({
+            icon: 'info',
+            title: '您已成功登出',
+            text: logoutMsg,
+            timer: 2000,
+            showConfirmButton: true
+        });
+    }
+    /*]]>*/
+</script>
+<script>
+  const images = [
+    "/img/homepageImage1.jpg",
+    "/img/homepageImage2.webp",
+    "/img/homepageImage3.jpg"
+  ];
+
+  const bg1 = document.querySelector('.bg1');
+  const bg2 = document.querySelector('.bg2');
+
+  let current = 0;
+  let showingBg1 = true;
+
+  // 初始化
+  bg1.style.backgroundImage = `url(${images[0]})`;
+  bg1.style.opacity = 1;
+  bg2.style.opacity = 0;
+
+  setInterval(() => {
+    current = (current + 1) % images.length;
+
+    const nextImage = `url(${images[current]})`;
+
+    if (showingBg1) {
+      bg2.style.backgroundImage = nextImage;
+      bg2.style.opacity = 1;
+      bg1.style.opacity = 0;
+    } else {
+      bg1.style.backgroundImage = nextImage;
+      bg1.style.opacity = 1;
+      bg2.style.opacity = 0;
+    }
+
+    showingBg1 = !showingBg1;
+  }, 10000); // 每 10 秒切換一次
+</script>
+</body>
+</html>

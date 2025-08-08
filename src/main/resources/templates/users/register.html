@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>會員註冊</title>
+	<!-- Bootstrap -->
+	<link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+	<!-- 共用前端套件：Animate.css, SweetAlert2, AOS, DataTables -->
+	<link rel="stylesheet" th:replace="~{layout/style :: style}" />
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+<main class="flex-grow-1">
+	<!-- 導覽列 -->
+	<div th:replace="~{layout/navbar}"></div>
+
+	<!-- 註冊表單 -->
+	<div class="container mt-5">
+		<div class="row justify-content-center">
+			<div class="col-md-6">
+				<div class="card shadow animate__animated animate__fadeIn">
+					<div class="card-header bg-primary text-white">
+						<h4 class="mb-0">註冊新帳號</h4>
+					</div>
+					<div class="card-body">
+						<form method="post" th:action="@{/users/registerPost}">
+							<div class="mb-3">
+								<label for="username" class="form-label">使用者名稱</label>
+								<input type="text" class="form-control" id="username" name="username" required />
+							</div>
+							<div class="mb-3">
+								<label for="password" class="form-label">密碼</label>
+								<input type="password" class="form-control" id="password" name="password" required />
+							</div>
+							<div class="d-grid">
+								<button type="submit" class="btn bg-primary btn-success">註冊</button>
+							</div>
+						</form>
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</main>
+
+<div th:replace="~{layout/footer}"></div>
+	<!-- ✅ SweetAlert 自動觸發 -->
+	<script th:inline="javascript">
+	/*<![CDATA[*/
+		let successMsg = /*[[${success}]]*/ null;
+		let errorMsg = /*[[${error}]]*/ null;
+	
+		if (successMsg) {
+			Swal.fire({
+				icon: 'success',
+				title: '註冊成功！',
+				text: successMsg,
+				timer: 2000,
+				timerProgressBar: true,
+				showConfirmButton: false
+			}).then(() => {
+				window.location.href = '/users/login';
+			});
+		}
+	
+		if (errorMsg) {
+			Swal.fire({
+				icon: 'error',
+				title: '註冊失敗',
+				text: errorMsg,
+				confirmButtonText: '知道了'
+			});
+		}
+		/*]]>*/
+	</script>
+</body>
+</html>

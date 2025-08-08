@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>使用者登入</title>
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+	<!-- 共用前端 CDN（Animate.css, SweetAlert2 等） -->
+	<link rel="stylesheet" th:replace="~{layout/style :: style}" />
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+<main class="flex-grow-1">
+	<!-- 導覽列 -->
+	<div th:replace="~{layout/navbar}"></div>
+
+	<!-- 登入表單 -->
+	<div class="container mt-5">
+		<div class="row justify-content-center">
+			<div class="col-md-6">
+
+				<div class="card shadow animate__animated animate__fadeIn">
+					<div class="card-header bg-success text-white">
+						<h4 class="mb-0">會員登入</h4>
+					</div>
+					<div class="card-body">
+						<form method="post" th:action="@{/users/loginPost}" id="loginForm">
+							<div class="mb-3">
+								<label for="username" class="form-label">帳號</label>
+								<input type="text" class="form-control" id="username" name="username" required />
+							</div>
+							<div class="mb-3">
+								<label for="pwd" class="form-label">密碼</label>
+								<input type="password" class="form-control" id="pwd" name="pwd" required />
+							</div>
+							<div class="d-grid">
+								<button type="submit" class="btn btn-success">登入</button>
+							</div>
+							<div class="d-flex justify-content-between gap-2 mt-3">
+							    <button type="button" class="btn btn-outline-danger flex-fill" onclick="quickLogin('admin')">
+							        一鍵登入 Admin
+							    </button>
+							    <button type="button" class="btn btn-outline-info flex-fill" onclick="quickLogin('user')">
+							        一鍵登入 User
+							    </button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	
+</main>
+<div th:replace="~{layout/footer}"></div>
+	<!-- ✅ SweetAlert2 顯示錯誤或成功訊息 -->
+	<script th:inline="javascript">
+	/*<![CDATA[*/
+	let errMsg = /*[[${errMsg}]]*/ null;
+	let okMsg = /*[[${okMsg}]]*/ null;
+
+	if (errMsg !== null) {
+		Swal.fire({
+			icon: 'error',
+			title: '登入失敗',
+			text: errMsg,
+			confirmButtonText: '重新輸入'
+		});
+	}
+
+	if (okMsg !== null) {
+		Swal.fire({
+			icon: 'success',
+			title: '登入成功！',
+			text: okMsg,
+			timer: 2000,                  
+			timerProgressBar: true,
+			showConfirmButton: false      
+		}).then(() => {
+			window.location.href = '/';  
+		});
+	}
+	/*]]>*/
+	</script>
+	<script>
+	  function quickLogin(role) {
+	    const form = document.getElementById('loginForm');
+	    const usernameInput = document.getElementById('username');
+	    const passwordInput = document.getElementById('pwd');
+	
+	    if (role === 'admin') {
+	      usernameInput.value = 'admin';
+	      passwordInput.value = '123'; 
+	    } else if (role === 'user') {
+	      usernameInput.value = 'yoruba';
+	      passwordInput.value = '123';
+	    }
+	
+	    form.submit();
+	  }
+	</script>
+</body>
+</html>

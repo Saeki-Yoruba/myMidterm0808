@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org/">
+<head>
+<meta charset="UTF-8">
+<title></title>
+	<link th:href="@{/css/bootstrap.min.css}" rel="stylesheet" />
+	<!-- 自訂樣式 -->
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+	  <div class="container">
+	    <!-- 左側：Logo + 歡迎詞 -->
+	  <div class="d-flex align-items-center">
+	    <a class="navbar-brand me-3" th:href="@{/}">Home</a>
+	    <span class="navbar-text" th:if="${session.loginUsername}" th:text="'歡迎 ' + ${session.loginUsername}"></span>
+	  </div>
+	
+	  <!-- RWD 展開按鈕 -->
+	  <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse"
+	          data-bs-target="#navbarNav" aria-controls="navbarNav"
+	          aria-expanded="false" aria-label="Toggle navigation">
+	    <span class="navbar-toggler-icon"></span>
+	  </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+      	<li class="nav-item">
+          <a class="nav-link" th:href="@{/spots}">所有資料</a>
+        </li>
+        <li th:if="${session.userRole == 'ADMIN'}" class="nav-item">
+          <a class="nav-link" th:href="@{/upload}">上傳資料</a>
+        </li>
+        <li th:if="${session.loginUserId}" class="nav-item">
+        	<a class="nav-link" th:href="@{/spots/new}">新增景點</a>
+        </li>
+        <li th:if="! ${session.loginUserId}" class="nav-item">
+          <a class="nav-link" th:href="@{/users/register}">註冊</a>
+        </li>
+        <li th:if="! ${session.loginUserId}" class="nav-item">
+          <a class="nav-link" th:href="@{/users/login}">登入</a>
+        </li>
+        <li th:if="${session.loginUserId}" class="nav-item">
+          <a class="nav-link" th:href="@{/users/changePassword}">修改密碼</a>
+        </li>
+        <li th:if="${session.loginUserId}" class="nav-item">
+          <a class="nav-link" th:href="@{/logout}">登出</a>
+        </li>  
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

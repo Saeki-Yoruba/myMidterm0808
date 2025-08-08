@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>編輯文化財景點</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+    <!-- 公用套件（SweetAlert2、Animate.css、AOS、DataTables） -->
+    <link rel="stylesheet" th:replace="~{layout/style :: style}" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+<main class="flex-grow-1">
+<div th:replace="~{layout/navbar}"></div>
+
+<div class="container mt-5 mb-5">
+
+    <h2 class="mb-4 text-center">編輯景點資訊</h2>
+
+    <form th:action="@{/spots/{id}/edit(id=${spot.id})}" method="post" th:object="${spot}">
+        <input type="hidden" name="id" th:value="${spot.id}" />
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">景點名稱</label>
+                <input type="text" name="name" th:value="${spot.name}" class="form-control" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">名稱（カナ）</label>
+                <input type="text" name="kana" th:value="${spot.kana}" class="form-control" />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">英語名稱</label>
+                <input type="text" name="nameEn" th:value="${spot.nameEn}" class="form-control" />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">文化財分類</label>
+                <input type="text" name="category" th:value="${spot.category}" class="form-control" />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">種類</label>
+                <input type="text" name="type" th:value="${spot.type}" class="form-control" />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">地址</label>
+                <input type="text" name="address" th:value="${spot.address}" class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">緯度</label>
+                <input type="number" step="any" name="latitude" th:value="${spot.latitude}" class="form-control" required />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">經度</label>
+                <input type="number" step="any" name="longitude" th:value="${spot.longitude}" class="form-control" required />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">文化財指定日</label>
+                <input type="date" name="designatedDate" th:value="${spot.designatedDate}" class="form-control" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="form-label">開放星期</label>
+                <input type="text" name="availableDays" th:value="${spot.availableDays}" class="form-control" />
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">景點說明</label>
+                <textarea name="description" class="form-control" rows="5" th:text="${spot.description}"></textarea>
+            </div>
+        </div>
+
+        <div class="mt-4 text-center">
+            <button type="submit" class="btn btn-primary px-5">確認修改</button>
+            <a th:href="@{/spots/{id}(id=${spot.id})}" class="btn btn-secondary ms-3">取消返回</a>
+        </div>
+    </form>
+	</div>
+</main>
+<div th:replace="~{layout/footer}"></div>
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    let msg = /*[[${successMessage}]]*/ null;
+    let fail = /*[[${errorMessage}]]*/ null;
+
+    if (msg !== null) {
+        Swal.fire({
+            icon: 'success',
+            title: '更新成功',
+            text: msg,
+            timer: 2500,
+            showConfirmButton: false
+        });
+    }
+
+    if (fail !== null) {
+        Swal.fire({
+            icon: 'error',
+            title: '更新失敗',
+            text: fail,
+            confirmButtonText: '關閉'
+        });
+    }
+    /*]]>*/
+</script>
+</body>
+</html>

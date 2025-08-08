@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${spot.name}">景點詳細</title>
+    <!-- Bootstrap -->
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}" />
+    <!-- 公用套件（SweetAlert2、AOS、Animate.css） -->
+    <link rel="stylesheet" th:replace="~{layout/style :: style}" />
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+<main class="flex-grow-1">
+<div th:replace="~{layout/navbar}"></div>
+
+<div class="container mt-4">
+    <h2 class="mb-4 notojp" th:text="${spot.name}">景點名稱</h2>
+
+    <div class="row">
+        <div class="col-md-6">
+            <ul class="list-group">
+                <li class="list-group-item"><strong>かな：</strong> <span th:text="${spot.kana}"></span></li>
+                <li class="list-group-item"><strong>英文名稱：</strong> <span th:text="${spot.nameEn}"></span></li>
+                <li class="list-group-item"><strong>地址：</strong> <span th:text="${spot.address}"></span></li>
+                <li class="list-group-item"><strong>緯度：</strong> <span th:text="${spot.latitude}"></span></li>
+                <li class="list-group-item"><strong>經度：</strong> <span th:text="${spot.longitude}"></span></li>
+                <li class="list-group-item"><strong>地圖：</strong>
+				        <iframe th:src="'https://maps.google.com/maps?q=' + ${spot.latitude} + ',' + ${spot.longitude} + '&hl=zh-TW&z=15&output=embed'"
+				                frameborder="10px" allowfullscreen loading="lazy">
+				        </iframe>
+			    </li>
+                <li class="list-group-item"><strong>分類：</strong> <span th:text="${spot.category}"></span></li>
+                <li class="list-group-item"><strong>種類：</strong> <span th:text="${spot.type}"></span></li>
+                <li class="list-group-item"><strong>指定日：</strong> <span th:text="${spot.designatedDate}"></span></li>
+                <li class="list-group-item"><strong>開放日：</strong> <span th:text="${spot.availableDays}"></span></li>
+            </ul>
+        </div>
+
+        <div class="col-md-6">
+            <ul class="list-group">
+                <li class="list-group-item"><strong>建立者：</strong> <span th:text="${spot.createdBy}"></span></li>
+                <li class="list-group-item"><strong>建立時間：</strong> <span th:text="${#temporals.format(spot.createdTime, 'yyyy-MM-dd HH:mm')}"></span></li>
+                <li class="list-group-item"><strong>最後更新者：</strong> <span th:text="${spot.updatedBy}"></span></li>
+                <li class="list-group-item"><strong>最後更新時間：</strong> <span th:text="${#temporals.format(spot.updatedTime, 'yyyy-MM-dd HH:mm')}"></span></li>
+                <li class="list-group-item"><strong>說明：</strong>
+                    <div class="mt-2" th:utext="${#strings.escapeXml(spot.description)?.replaceAll('\n', '<br/>')}"></div>
+                </li>
+            </ul>
+        </div>
+    </div>
+	<div class="d-flex justify-content-center gap-3 mt-5 mb-5">
+
+    <!-- 返回按鈕 -->
+    <a href="/spots" class="btn btn-outline-secondary">
+        ← 返回列表
+    </a>
+
+    <!-- 編輯按鈕（需登入） -->
+    <a th:if="${session.loginUserId}" 
+       th:href="@{/spots/{id}/edit(id=${spot.id})}" 
+       class="btn btn-outline-primary">
+        編輯資料
+    </a>
+
+    <!-- 刪除按鈕（僅限 Admin） -->
+    <form th:if="${session.userRole == 'ADMIN'}"
+          th:action="@{/spots/{id}/delete(id=${spot.id})}"
+          method="post"
+          onsubmit="return confirmDelete();">
+        <button type="submit" class="btn btn-outline-danger">
+            刪除資料
+        </button>
+    </form>
+
+</div>
+</div>
+</main>
+<div th:replace="~{layout/footer}"></div>
+<script>
+function confirmDelete() {
+    return confirm("確定要刪除這筆資料嗎？");
+}
+</script>
+<script th:inline="javascript">
+/*<![CDATA[*/
+let msg = /*[[${successMessage}]]*/ null;
+if (msg !== null) {
+    Swal.fire({
+        icon: 'success',
+        title: '更新成功',
+        text: msg,
+        timer: 2000,
+        showConfirmButton: false
+    });
+}
+/*]]>*/
+</script>
+</body>
+</html>
